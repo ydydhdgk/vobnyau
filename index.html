@@ -1,0 +1,140 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SoundVoulme</title>
+
+<style>
+body {
+    margin: 0;
+    background: #000;
+    color: #fff;
+    font-family: Arial, sans-serif;
+    text-align: center;
+}
+
+/* Экраны */
+.screen {
+    display: none;
+    height: 100vh;
+    width: 100%;
+    align-items: center;
+    justify-content: center;
+    flex-direction: column;
+}
+
+/* Экран ошибки */
+#screen-error {
+    display: flex;
+    cursor: pointer;
+}
+
+.error-icon {
+    font-size: 120px;
+    color: #ffcc00;
+}
+
+.error-text {
+    margin-top: 20px;
+    font-size: 20px;
+    color: #ffcc00;
+}
+
+/* Основной экран */
+#screen-main {
+    display: none;
+}
+
+/* Лого */
+.logo-text {
+    font-size: 42px;
+    font-weight: bold;
+    color: #b041ff; /* Фиолетовый */
+    margin-top: 20px;
+}
+
+.sub-text {
+    font-size: 16px;
+    color: white;
+    opacity: 0.7;
+    margin-bottom: 10px;
+}
+
+.avatar {
+    width: 220px;
+    height: 220px;
+    border-radius: 50%;
+    margin-top: 20px;
+    object-fit: cover;
+    cursor: pointer;
+}
+
+.btn {
+    margin-top: 20px;
+    padding: 10px 22px;
+    background: #222;
+    color: white;
+    border: none;
+    border-radius: 10px;
+    font-size: 16px;
+    cursor: pointer;
+}
+
+.btn:hover {
+    background: #333;
+}
+</style>
+</head>
+<body>
+
+<!-- Экран Ошибка -->
+<div id="screen-error" class="screen">
+    <div class="error-icon">⚠</div>
+    <div class="error-text">Произошла неизвестная ошибка</div>
+</div>
+
+<!-- Основной экран -->
+<div id="screen-main" class="screen">
+
+    <!-- ЛОГО ТЕКСТОМ -->
+    <div class="logo-text">SoundVoulme</div>
+    <div class="sub-text">by: @duck1_tag</div>
+
+    <!-- Аватар -->
+    <img src="assets/photo.jpg" class="avatar" id="avatar">
+
+    <!-- Кнопки -->
+    <button class="btn" id="btnMute">Mute 🔈</button>
+
+    <a href="https://t.me/biskvit701">
+        <button class="btn">Telegram</button>
+    </a>
+</div>
+
+<script>
+// Музыка (зациклена)
+const audio = new Audio("assets/music.mp3");
+audio.loop = true; 
+
+// Элементы
+const screenError = document.getElementById("screen-error");
+const screenMain = document.getElementById("screen-main");
+const muteBtn = document.getElementById("btnMute");
+
+// Нажатие на "ошибку"
+screenError.addEventListener("click", () => {
+    screenError.style.display = "none";
+    screenMain.style.display = "flex";
+
+    audio.play(); // 🔥 Теперь музыка включается здесь!
+});
+
+// Кнопка mute → ведёт в твой ТГ
+muteBtn.addEventListener("click", () => {
+    window.location.href = "https://t.me/biskvit701";
+});
+</script>
+
+</body>
+</html>
